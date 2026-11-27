@@ -123,7 +123,7 @@
     <button class="green" onclick="saveUser()">新增／更新使用者</button>
     <div id="auMsg" class="msg"></div>
     <div class="scroll" style="margin-top:10px"><table>
-      <thead><tr><th>帳號</th><th>姓名</th><th>角色</th><th>狀態</th><th>需改密碼</th><th>操作</th></tr></thead>
+      <thead><tr><th>帳號</th><th>姓名</th><th>角色</th><th>狀態</th><th>密碼</th><th>需改密碼</th><th>操作</th></tr></thead>
       <tbody id="userBody"></tbody>
     </table></div>
 
@@ -356,9 +356,9 @@
     try {
       const r = await api({ action: "adminListUsers" });
       body.replaceChildren();
-      if (!r.success) return body.append(row([r.message], 6));
+      if (!r.success) return body.append(row([r.message], 7));
       r.users.forEach(u => {
-        const tr = row([u.user_id, u.name, u.role, u.status || "啟用", u.mustChange ? "是" : ""]);
+        const tr = row([u.user_id, u.name, u.role, u.status || "啟用", u.password || "（該使用者登入後顯示）", u.mustChange ? "是" : ""]);
         tr.append(h("td", {},
           h("button", { class: "gray small", text: "編輯", onclick: () => {
             $("auId").value = u.user_id; $("auName").value = u.name;
@@ -369,7 +369,7 @@
         ));
         body.append(tr);
       });
-    } catch (e) { body.replaceChildren(row(["載入失敗：" + e.message], 6)); }
+    } catch (e) { body.replaceChildren(row(["載入失敗：" + e.message], 7)); }
   }
   async function saveUser() {
     say("auMsg", "#2563eb", "處理中...");
